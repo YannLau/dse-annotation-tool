@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "semantic_profile": "generic",
+  "fields": [
+    {
+      "field_id": "key",
+      "label": "抓取对准阶段",
+      "label_en": "Grasp alignment stage",
+      "description": "依据连续四帧的夹爪中心位置判断：执行臂夹爪中心首次进入距抓取目标 100 mm 的范围起，到下达闭合指令前为 yes；其余明确时段为 no；边界无法确认时为 unknown。",
+      "description_en": "Use four consecutive jaw-centre positions. Mark yes from the operating arm's first entry within 100 mm of the grasp target up to the close command, excluding the command frame. Use no for confirmed times outside this interval and unknown for uncertain boundaries.",
+      "scope": "global",
+      "type": "categorical",
+      "evidence": "state",
+      "classes": [
+        {"id": 0, "key": "no", "label_zh": "否", "label_en": "No", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "yes", "label_zh": "是", "label_en": "Yes", "color": "#0d9488", "shortcut": ""},
+        {"id": 2, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 2,
+      "applicable_when": true,
+      "required_when": true
+    },
+    {
+      "field_id": "adviser.x",
+      "label": "基座 X 轴平移",
+      "label_en": "Translation along base X",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的实际平移。+X 为机器人前方。阈值取 5 mm 和三倍静止位置噪声的较大值。显著往返标 unknown，窗口无效时留空。",
+      "description_en": "Label measured translation of this arm in a continuous approved 0.10–0.25 s window. Base +X points forward. Use the larger of 5 mm and three times stationary position noise. Mark substantial reversals unknown and leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著位移", "label_en": "No significant translation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "沿 +X", "label_en": "Along +X", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "沿 −X", "label_en": "Along −X", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    },
+    {
+      "field_id": "adviser.y",
+      "label": "基座 Y 轴平移",
+      "label_en": "Translation along base Y",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的实际平移。+Y 为机器人左方。阈值取 5 mm 和三倍静止位置噪声的较大值。显著往返标 unknown，窗口无效时留空。",
+      "description_en": "Label measured translation of this arm in a continuous approved 0.10–0.25 s window. Base +Y points to the robot's left. Use the larger of 5 mm and three times stationary position noise. Mark substantial reversals unknown and leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著位移", "label_en": "No significant translation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "沿 +Y", "label_en": "Along +Y", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "沿 −Y", "label_en": "Along −Y", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    },
+    {
+      "field_id": "adviser.z",
+      "label": "基座 Z 轴平移",
+      "label_en": "Translation along base Z",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的实际平移。+Z 向上。阈值取 5 mm 和三倍静止位置噪声的较大值。显著往返标 unknown，窗口无效时留空。",
+      "description_en": "Label measured translation of this arm in a continuous approved 0.10–0.25 s window. Base +Z points up. Use the larger of 5 mm and three times stationary position noise. Mark substantial reversals unknown and leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著位移", "label_en": "No significant translation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "沿 +Z", "label_en": "Along +Z", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "沿 −Z", "label_en": "Along −Z", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    },
+    {
+      "field_id": "adviser.rot_x",
+      "label": "绕基座 X 轴旋转",
+      "label_en": "Rotation about base X",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的净旋转向量 X 分量，正向遵循右手定则。阈值取 5° 和三倍静止角度噪声的较大值。显著往返或对称目标导致符号不唯一时标 unknown，窗口无效时留空。",
+      "description_en": "Label the base-frame X component of this arm's net rotation vector in a continuous approved 0.10–0.25 s window. Use the right-hand rule and the larger of 5° and three times stationary angular noise. Mark substantial reversals or symmetry-ambiguous signs unknown. Leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著旋转", "label_en": "No significant rotation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "绕 X 轴正转", "label_en": "Positive about X", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "绕 X 轴负转", "label_en": "Negative about X", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    },
+    {
+      "field_id": "adviser.rot_y",
+      "label": "绕基座 Y 轴旋转",
+      "label_en": "Rotation about base Y",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的净旋转向量 Y 分量，正向遵循右手定则。阈值取 5° 和三倍静止角度噪声的较大值。显著往返或对称目标导致符号不唯一时标 unknown，窗口无效时留空。",
+      "description_en": "Label the base-frame Y component of this arm's net rotation vector in a continuous approved 0.10–0.25 s window. Use the right-hand rule and the larger of 5° and three times stationary angular noise. Mark substantial reversals or symmetry-ambiguous signs unknown. Leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著旋转", "label_en": "No significant rotation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "绕 Y 轴正转", "label_en": "Positive about Y", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "绕 Y 轴负转", "label_en": "Negative about Y", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    },
+    {
+      "field_id": "adviser.rot_z",
+      "label": "绕基座 Z 轴旋转",
+      "label_en": "Rotation about base Z",
+      "description": "标注对应手臂在连续通过审核的 0.10–0.25 秒窗口内的净旋转向量 Z 分量，正向遵循右手定则。阈值取 5° 和三倍静止角度噪声的较大值。显著往返或对称目标导致符号不唯一时标 unknown，窗口无效时留空。",
+      "description_en": "Label the base-frame Z component of this arm's net rotation vector in a continuous approved 0.10–0.25 s window. Use the right-hand rule and the larger of 5° and three times stationary angular noise. Mark substantial reversals or symmetry-ambiguous signs unknown. Leave invalid windows unlabeled.",
+      "scope": "each_arm",
+      "type": "categorical",
+      "evidence": "behavior",
+      "classes": [
+        {"id": 0, "key": "none", "label_zh": "无显著旋转", "label_en": "No significant rotation", "color": "#718096", "shortcut": ""},
+        {"id": 1, "key": "positive", "label_zh": "绕 Z 轴正转", "label_en": "Positive about Z", "color": "#60a5fa", "shortcut": ""},
+        {"id": 2, "key": "negative", "label_zh": "绕 Z 轴负转", "label_en": "Negative about Z", "color": "#34d399", "shortcut": ""},
+        {"id": 3, "key": "unknown", "label_zh": "无法判断", "label_en": "Unknown", "color": "#94a3b8", "shortcut": ""}
+      ],
+      "unknown_id": 3,
+      "applicable_when": {"field": "global.key", "op": "eq", "value": 1},
+      "required_when": false
+    }
+  ]
+}
